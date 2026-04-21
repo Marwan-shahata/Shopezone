@@ -7,7 +7,7 @@ import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { Product } from '../../models/product.model';
 import { WishlistService } from '../../services/wishlist';
-
+import { ChangeDetectorRef } from '@angular/core'; 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
@@ -35,6 +35,7 @@ export class ProductDetailComponent implements OnInit {
     private productService: ProductService,
     private cartService: CartService,
     private authService: AuthService,
+    private cdr: ChangeDetectorRef,
     private wishlistService: WishlistService
 
   ) {}
@@ -64,18 +65,17 @@ export class ProductDetailComponent implements OnInit {
 
   loadProduct(id: number): void {
   this.isLoading = true;
-  console.log('Fetching product:', id);
-
   this.productService.getProductById(id).subscribe({
     next: (product: Product) => {
-      console.log('✅ Product:', product);
       this.product = product;
       this.isLoading = false;
+
+      this.cdr.detectChanges();
     },
     error: (err) => {
-      console.log('❌ Error:', err);
       this.isLoading = false;
       this.notFound = true;
+      this.cdr.detectChanges();
     }
   });
 }
