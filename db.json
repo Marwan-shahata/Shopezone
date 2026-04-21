@@ -1,0 +1,139 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Ahmed Ali",
+      "email": "ahmed@shopzone.com",
+      "password": "12345678",
+      "role": "user"
+    },
+    {
+      "id": "2",
+      "name": "Sara Mohamed",
+      "email": "sara@shopzone.com",
+      "password": "abcdefgh",
+      "role": "admin"
+    },
+    {
+      "name": "marwan ",
+      "email": "marwan@shpezone",
+      "password": "marwan123",
+      "role": "user",
+      "id": "godr56Mwoz8"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Gaming Keyboard",
+      "price": 850,
+      "category": "Electronics",
+      "stock": 15,
+      "rating": 4.5,
+      "imageUrl": "Gaming Keyboard.jpg"
+    },
+    {
+      "id": "2",
+      "name": "LCD Gaming Monitor",
+      "price": 3200,
+      "category": "Electronics",
+      "stock": 8,
+      "rating": 4.7,
+      "imageUrl": "LCD Gaming Monitor.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Running Shoes",
+      "price": 650,
+      "category": "Sports",
+      "stock": 20,
+      "rating": 4.3,
+      "imageUrl": "Running Shoes.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Quilted Jacket",
+      "price": 1200,
+      "category": "Fashion",
+      "stock": 0,
+      "rating": 4.1,
+      "imageUrl": "Quilted Jacket.jpg"
+    },
+    {
+      "id": "5",
+      "name": "Coffee Table",
+      "price": 2500,
+      "category": "Home",
+      "stock": 5,
+      "rating": 4.6,
+      "imageUrl": "Coffee Table.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Wireless Headphones",
+      "price": 1800,
+      "category": "Electronics",
+      "stock": 12,
+      "rating": 4.8,
+      "imageUrl": "Wireless Headphones.jpg"
+    },
+    {
+      "id": "7",
+      "name": "Yoga Mat",
+      "price": 350,
+      "category": "Sports",
+      "stock": 30,
+      "rating": 4.2,
+      "imageUrl": "Yoga Mat.jpg"
+    },
+    {
+      "id": "8",
+      "name": "Desk Lamp",
+      "price": 480,
+      "category": "Home",
+      "stock": 18,
+      "rating": 4,
+      "imageUrl": "Desk Lamp.webp"
+    }
+  ],
+  "cart": [],
+  "orders": [
+    {
+      "userId": "godr56Mwoz8",
+      "total": 960,
+      "status": "pending",
+      "date": "2026-04-18",
+      "items": [
+        {
+          "productId": "8",
+          "name": "Desk Lamp",
+          "quantity": 1,
+          "price": 480
+        },
+        {
+          "productId": "8",
+          "name": "Desk Lamp",
+          "quantity": 1,
+          "price": 480
+        }
+      ],
+      "id": "BhWPib9JMDc"
+    },
+    {
+      "userId": "godr56Mwoz8",
+      "total": 650,
+      "status": "pending",
+      "date": "2026-04-18",
+      "items": [
+        {
+          "productId": "3",
+          "name": "Running Shoes",
+          "quantity": 1,
+          "price": 650
+        }
+      ],
+      "id": "6pQ9WcdH9EA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

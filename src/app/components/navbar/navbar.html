@@ -1,0 +1,279 @@
+<!-- Top announcement bar - matches design -->
+<div class="bg-black text-white text-center text-sm py-2 px-4">
+  <div class="marquee-inner whitespace-nowrap">
+    <span class="px-8"
+      >Summer Sale For All Products — OFF 50%! &nbsp;<a
+        routerLink="/products"
+        class="underline font-semibold hover:text-red-400 transition-colors"
+        >ShopNow</a
+      ></span
+    >
+    <span class="px-8"
+      >Summer Sale For All Products — OFF 50%! &nbsp;<a
+        routerLink="/products"
+        class="underline font-semibold hover:text-red-400 transition-colors"
+        >ShopNow</a
+      ></span
+    >
+    <span class="px-8"
+      >Summer Sale For All Products — OFF 50%! &nbsp;<a
+        routerLink="/products"
+        class="underline font-semibold hover:text-red-400 transition-colors"
+        >ShopNow</a
+      ></span
+    >
+  </div>
+</div>
+
+<!-- Main Navbar -->
+<nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+  <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- ─── Logo ─── -->
+    <a routerLink="/products" class="text-2xl font-bold text-black cursor-pointer"> ShopZone </a>
+
+    <!-- ─── Navigation Links ─── -->
+    <ul class="hidden md:flex items-center gap-8">
+      <!-- Always visible -->
+      <li>
+        <a
+          routerLink="/products"
+          routerLinkActive="border-b-2 border-black font-semibold"
+          class="text-gray-700 hover:text-black transition-colors duration-200 nav-link"
+        >
+          Products
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/about"
+          routerLinkActive="border-b-2 border-black font-semibold"
+          class="text-gray-700 hover:text-black transition-colors nav-link"
+        >
+          About
+        </a>
+      </li>
+      <!-- Only when NOT logged in -->
+      <ng-container *ngIf="!isLoggedIn">
+        <li>
+          <a
+            routerLink="/login"
+            routerLinkActive="border-b-2 border-black font-semibold"
+            class="text-gray-700 hover:text-black transition-colors duration-200 nav-link"
+          >
+            Login
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/register"
+            routerLinkActive="border-b-2 border-black font-semibold"
+            class="text-gray-700 hover:text-black transition-colors duration-200 nav-link"
+          >
+            Register
+          </a>
+        </li>
+      </ng-container>
+
+      <!-- Only when logged in -->
+      <ng-container *ngIf="isLoggedIn">
+        <li>
+          <a
+            routerLink="/orders"
+            routerLinkActive="border-b-2 border-black font-semibold"
+            class="text-gray-700 hover:text-black transition-colors duration-200 nav-link"
+          >
+            Orders
+          </a>
+        </li>
+      </ng-container>
+    </ul>
+
+    <!-- ─── Right Side Icons ─── -->
+    <div class="flex items-center gap-5">
+      <!-- Wishlist Icon — always visible -->
+      <a routerLink="/wishlist" class="relative cursor-pointer">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 text-gray-700 hover:text-red-500 transition-colors"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12
+             20.364l7.682-7.682a4.5 4.5 0 00-6.364
+             -6.364L12 7.636l-1.318-1.318a4.5 4.5
+             0 00-6.364 0z"
+          />
+        </svg>
+
+        <!-- Live Badge -->
+        <ng-container *ngIf="wishlistCount > 0">
+          <span
+            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center"
+          >
+            {{ wishlistCount }}
+          </span>
+        </ng-container>
+      </a>
+
+      <!-- Cart Icon with Badge — only when logged in -->
+      <ng-container *ngIf="isLoggedIn">
+        <a routerLink="/cart" class="relative cursor-pointer">
+          <!-- Cart Icon (SVG) -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-gray-700 hover:text-red-500 transition-colors"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293
+                 2.293c-.63.63-.184 1.707.707 1.707H17m0
+                 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+            />
+          </svg>
+
+          <!-- Live Badge -->
+          <ng-container *ngIf="cartCount > 0">
+            <span
+              class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center"
+            >
+              {{ cartCount }}
+            </span>
+          </ng-container>
+        </a>
+      </ng-container>
+
+      <!-- User Icon / Profile -->
+      <ng-container *ngIf="isLoggedIn; else guestIcon">
+        <!-- Dropdown for logged in user -->
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="flex items-center gap-2 cursor-pointer">
+            <!-- Avatar circle with first letter -->
+            <div
+              class="w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center font-bold text-sm"
+            >
+              {{ currentUser?.name?.charAt(0)?.toUpperCase() }}
+            </div>
+
+            <!-- User name -->
+            <span class="hidden md:block text-sm font-medium text-gray-700">
+              {{ currentUser?.name }}
+            </span>
+          </div>
+
+          <!-- Dropdown Menu -->
+          <ul
+            tabindex="0"
+            class="dropdown-content menu bg-white rounded-box z-50 w-52 p-2 shadow-lg border border-gray-100 mt-2"
+          >
+            <li>
+              <a
+                routerLink="/profile"
+                class="flex items-center gap-2 text-gray-700 hover:text-red-500 transition-colors"
+              >
+                <!-- Person icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12
+                           14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
+                My Profile
+              </a>
+            </li>
+            <li>
+              <a
+                routerLink="/orders"
+                class="flex items-center gap-2 text-gray-700 hover:text-red-500 transition-colors"
+              >
+                <!-- Orders icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002
+                           2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9
+                           5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                  />
+                </svg>
+                My Orders
+              </a>
+            </li>
+            <div class="divider my-1"></div>
+            <li>
+              <button
+                (click)="onLogout()"
+                class="flex items-center gap-2 text-red-500 hover:bg-red-50 w-full text-left"
+              >
+                <!-- Logout icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 16l4-4m0 0l-4-4m4 4H7m6
+                           4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0
+                           013-3h4a3 3 0 013 3v1"
+                  />
+                </svg>
+                Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </ng-container>
+
+      <!-- Guest icon (not logged in) -->
+      <ng-template #guestIcon>
+        <a routerLink="/login" class="cursor-pointer">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-gray-700 hover:text-red-500 transition-colors"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018
+                 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+            />
+          </svg>
+        </a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

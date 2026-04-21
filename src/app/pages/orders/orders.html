@@ -1,0 +1,310 @@
+<div class="min-h-screen bg-white">
+  <div class="container mx-auto px-6 py-8">
+    <!-- ─── Breadcrumb ─── -->
+    <div class="text-sm breadcrumbs text-gray-400 mb-2">
+      <ul>
+        <li>
+          <a routerLink="/products" class="hover:text-red-500 transition-colors"> Home </a>
+        </li>
+        <li class="text-gray-800 font-medium">My Orders</li>
+      </ul>
+    </div>
+
+    <!-- ─── Page Header ─── -->
+    <div class="flex items-center gap-3 mb-8">
+      <div class="w-4 h-8 bg-red-500 rounded-sm"></div>
+      <h1 class="text-2xl font-bold text-gray-900">My Orders</h1>
+    </div>
+
+    <!-- ─── Loading State ─── -->
+    <div *ngIf="isLoading" class="space-y-4 animate-pulse">
+      <div *ngFor="let i of [1, 2, 3]" class="h-32 bg-gray-100 rounded-xl"></div>
+    </div>
+
+    <!-- ─── Empty State ─── -->
+    <div
+      *ngIf="!isLoading && orders.length === 0"
+      class="flex flex-col items-center justify-center py-24 text-center"
+    >
+      <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-6">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-12 w-12 text-gray-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0
+                   002 2h10a2 2 0 002-2V7a2 2 0
+                   00-2-2h-2M9 5a2 2 0 002 2h2a2
+                   2 0 002-2M9 5a2 2 0 012-2h2a2
+                   2 0 012 2"
+          />
+        </svg>
+      </div>
+
+      <h2 class="text-2xl font-bold text-gray-700 mb-2">No orders yet</h2>
+      <p class="text-gray-400 mb-8">You haven't placed any orders. Start shopping!</p>
+      <a
+        routerLink="/products"
+        class="btn bg-red-500 hover:bg-red-600 text-white border-none rounded-md px-8"
+      >
+        Browse Products
+      </a>
+    </div>
+
+    <!-- ─── Orders List ─── -->
+    <div *ngIf="!isLoading && orders.length > 0" class="space-y-4">
+      <div
+        *ngFor="let order of orders"
+        class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+      >
+        <!-- ─── Order Card Header ─── -->
+        <div
+          class="bg-gray-50 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <!-- Left: Order ID + Date -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-gray-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0
+                         002 2h10a2 2 0 002-2V7a2 2 0
+                         00-2-2h-2M9 5a2 2 0 002 2h2a2
+                         2 0 002-2M9 5a2 2 0 012-2h2a2
+                         2 0 012 2"
+                />
+              </svg>
+              <span class="font-bold text-gray-900 text-sm"> Order #{{ order.id }} </span>
+            </div>
+
+            <div class="flex items-center gap-1 text-gray-500 text-xs">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2
+                         2 0 002-2V7a2 2 0 00-2-2H5a2 2
+                         0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+              {{ order.date }}
+            </div>
+          </div>
+
+          <!-- Right: Status + Total + Toggle -->
+          <div class="flex items-center gap-4">
+            <!-- ─── Status Badge ─── -->
+            <!-- Color comes from getStatusClass() ───
+                 pending=yellow, processing=blue,
+                 delivered=green, cancelled=red -->
+            <span
+              [class]="'badge ' + getStatusClass(order.status) + ' font-semibold px-3 py-2 text-xs'"
+            >
+              {{ getStatusLabel(order.status) }}
+            </span>
+
+            <!-- Total -->
+            <span class="font-bold text-gray-900">
+              {{ order.total | currency: 'EGP ' : 'symbol' : '1.0-0' }}
+            </span>
+
+            <!-- Expand Toggle Button -->
+            <button
+              (click)="toggleOrder(order.id)"
+              class="btn btn-ghost btn-sm rounded-full p-2 hover:bg-gray-200 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-gray-600 transition-transform duration-200"
+                [class.rotate-180]="isExpanded(order.id)"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ─── Order Items (Expandable) ─── -->
+        <div *ngIf="isExpanded(order.id)" class="px-6 py-4 bg-white border-t border-gray-100">
+          <!-- Items Header -->
+          <h4 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
+            Order Items
+          </h4>
+
+          <!-- Items Table -->
+          <div class="overflow-x-auto">
+            <table class="table table-sm w-full">
+              <thead>
+                <tr class="text-gray-500 text-xs">
+                  <th class="font-medium">Product</th>
+                  <th class="font-medium text-center">Qty</th>
+                  <th class="font-medium text-right">Unit Price</th>
+                  <th class="font-medium text-right">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of order.items" class="border-b border-gray-50 last:border-0">
+                  <!-- Product Name -->
+                  <td class="py-2">
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="w-8 h-8 bg-gray-100 rounded-md flex items-center justify-center text-gray-400 text-xs font-bold shrink-0"
+                      >
+                        {{ item.name.charAt(0) }}
+                      </div>
+                      <span class="text-sm text-gray-700 font-medium">
+                        {{ item.name }}
+                      </span>
+                    </div>
+                  </td>
+
+                  <!-- Quantity -->
+                  <td class="py-2 text-center">
+                    <span class="badge badge-ghost text-xs font-bold"> × {{ item.quantity }} </span>
+                  </td>
+
+                  <!-- Unit Price -->
+                  <td class="py-2 text-right text-gray-600 text-sm">
+                    {{ item.price | currency: 'EGP ' : 'symbol' : '1.0-0' }}
+                  </td>
+
+                  <!-- Subtotal -->
+                  <td class="py-2 text-right">
+                    <span class="font-bold text-red-500 text-sm">
+                      {{
+                        getOrderItemTotal(item.price, item.quantity)
+                          | currency: 'EGP ' : 'symbol' : '1.0-0'
+                      }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+
+              <!-- Order Total Row -->
+              <tfoot>
+                <tr class="border-t-2 border-gray-200">
+                  <td colspan="3" class="pt-3 text-right font-bold text-gray-700 text-sm">
+                    Order Total:
+                  </td>
+                  <td class="pt-3 text-right">
+                    <span class="font-bold text-gray-900">
+                      {{ order.total | currency: 'EGP ' : 'symbol' : '1.0-0' }}
+                    </span>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- ─── Status Timeline ─── -->
+          <div class="mt-6 pt-4 border-t border-gray-100">
+            <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
+              Order Status
+            </h4>
+            <ul class="steps steps-horizontal w-full text-xs">
+              <li
+                [class]="
+                  'step ' +
+                  (['pending', 'processing', 'delivered'].includes(order.status)
+                    ? 'step-error'
+                    : '')
+                "
+                [class.step-error]="
+                  order.status === 'pending' ||
+                  order.status === 'processing' ||
+                  order.status === 'delivered'
+                "
+              >
+                Pending
+              </li>
+              <li
+                [class.step-info]="order.status === 'processing' || order.status === 'delivered'"
+                class="step"
+              >
+                Processing
+              </li>
+              <li [class.step-success]="order.status === 'delivered'" class="step">Delivered</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer class="bg-black text-white py-12 px-6 mt-16">
+    <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-bold text-lg mb-4">ShopZone</h3>
+        <p class="text-gray-400 text-xs mb-3">Get 10% off your first order</p>
+        <div class="flex border border-gray-600 rounded">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="bg-transparent text-white text-xs px-3 py-2 flex-1 outline-none placeholder-gray-500"
+          />
+          <button class="px-3 text-white hover:text-red-400">➤</button>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">Support</h3>
+        <p class="text-gray-400 text-xs">123 ShopZone St, Cairo, Egypt</p>
+        <p class="text-gray-400 text-xs mt-2">shopzone&#64;gmail.com</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">Account</h3>
+        <ul class="space-y-2 text-gray-400 text-xs">
+          <li>
+            <a routerLink="/profile" class="hover:text-white">My Account</a>
+          </li>
+          <li>
+            <a routerLink="/cart" class="hover:text-white">Cart</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">Quick Link</h3>
+        <ul class="space-y-2 text-gray-400 text-xs">
+          <li>
+            <a href="#" class="hover:text-white"> Privacy Policy </a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-white">FAQ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-10 pt-6 text-center">
+      <p class="text-gray-500 text-xs">© Copyright ShopZone 2024. All rights reserved</p>
+    </div>
+  </footer>
+</div>

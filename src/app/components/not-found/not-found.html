@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-white flex flex-col">
+  <!-- ─── Main 404 Content ─── -->
+  <div class="flex-1 flex flex-col items-center justify-center px-6 py-20 text-center">
+    <!-- Breadcrumb -->
+    <div class="text-sm breadcrumbs text-gray-400 mb-12">
+      <ul>
+        <li>
+          <a routerLink="/products" class="hover:text-red-500 transition-colors"> Home </a>
+        </li>
+        <li class="text-gray-800">404 Error</li>
+      </ul>
+    </div>
+
+    <!-- 404 Text -->
+    <h1 class="text-8xl md:text-9xl font-bold text-gray-900 mb-6 leading-none">404 Not Found</h1>
+
+    <p class="text-gray-500 text-base mb-10 max-w-md">
+      Your visited page not found. You may go back to the home page.
+    </p>
+
+    <!-- Back to Home Button -->
+    <a
+      routerLink="/products"
+      class="btn bg-red-500 hover:bg-red-600 text-white border-none rounded-md px-10 py-3 text-base font-medium transition-colors duration-200"
+    >
+      Back to home page
+    </a>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer class="bg-black text-white py-12 px-6">
+    <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-bold text-lg mb-4">ShopZone</h3>
+        <p class="text-gray-400 text-xs mb-3">Get 10% off your first order</p>
+        <div class="flex border border-gray-600 rounded">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="bg-transparent text-white text-xs px-3 py-2 flex-1 outline-none placeholder-gray-500"
+          />
+          <button class="px-3 text-white hover:text-red-400">➤</button>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">Support</h3>
+        <p class="text-gray-400 text-xs">123 ShopZone St, Cairo, Egypt</p>
+        <p class="text-gray-400 text-xs mt-2">shopzone&#64;gmail.com</p>
+        <p class="text-gray-400 text-xs mt-2">+20-100-000-0000</p>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">Account</h3>
+        <ul class="space-y-2 text-gray-400 text-xs">
+          <li>
+            <a routerLink="/profile" class="hover:text-white">My Account</a>
+          </li>
+          <li>
+            <a routerLink="/login" class="hover:text-white">Login / Register</a>
+          </li>
+          <li>
+            <a routerLink="/cart" class="hover:text-white">Cart</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-4">Quick Link</h3>
+        <ul class="space-y-2 text-gray-400 text-xs">
+          <li>
+            <a href="#" class="hover:text-white"> Privacy Policy </a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-white"> Terms Of Use </a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-white">FAQ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-10 pt-6 text-center">
+      <p class="text-gray-500 text-xs">© Copyright ShopZone 2024. All rights reserved</p>
+    </div>
+  </footer>
+</div>

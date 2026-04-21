@@ -1,0 +1,233 @@
+<div class="min-h-screen flex flex-col">
+  <!-- Main Content -->
+  <div class="flex flex-1">
+    <!-- ─── Left Side: Hero Image ─── -->
+    <div class="hidden lg:flex w-1/2 bg-gray-50 items-center justify-center p-12">
+  <div class="relative w-full h-[500px] max-w-lg overflow-hidden rounded-3xl shadow-2xl">
+
+    <img
+      src="log_singPhoto.jpg"
+      alt="Featured Shopping Experience"
+      class="w-full h-full object-center"
+    />
+
+    </div>
+</div>
+
+    <!-- ─── Right Side: Register Form ─── -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-16">
+      <div class="w-full max-w-md">
+        <!-- Form Header -->
+        <div class="mb-10">
+          <h1 class="text-3xl font-bold text-gray-900 mb-2">Create an account</h1>
+          <p class="text-gray-500">Enter your details below</p>
+        </div>
+
+        <!-- ─── Register Form ─── -->
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-5">
+          <!-- Full Name -->
+          <div class="form-control">
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Full Name"
+              class="input input-bordered w-full rounded-none border-0 border-b-2 border-gray-300 bg-transparent px-0 focus:border-red-500 focus:outline-none focus:border-b-2 transition-colors duration-200"
+              [class.border-red-500]="name.invalid && name.touched"
+            />
+            <div *ngIf="name.invalid && name.touched" class="mt-1">
+              <span *ngIf="name.errors?.['required']" class="text-red-500 text-xs">
+                Full name is required
+              </span>
+              <span *ngIf="name.errors?.['minlength']" class="text-red-500 text-xs">
+                Name must be at least 3 characters
+              </span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-control">
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="Email or Phone Number"
+              class="input input-bordered w-full rounded-none border-0 border-b-2 border-gray-300 bg-transparent px-0 focus:border-red-500 focus:outline-none focus:border-b-2 transition-colors duration-200"
+              [class.border-red-500]="email.invalid && email.touched"
+            />
+            <div *ngIf="email.invalid && email.touched" class="mt-1">
+              <span *ngIf="email.errors?.['required']" class="text-red-500 text-xs">
+                Email is required
+              </span>
+              <span *ngIf="email.errors?.['email']" class="text-red-500 text-xs">
+                Enter a valid email
+              </span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-control">
+            <input
+              type="password"
+              formControlName="password"
+              placeholder="Password"
+              class="input input-bordered w-full rounded-none border-0 border-b-2 border-gray-300 bg-transparent px-0 focus:border-red-500 focus:outline-none focus:border-b-2 transition-colors duration-200"
+              [class.border-red-500]="password.invalid && password.touched"
+            />
+            <div *ngIf="password.invalid && password.touched" class="mt-1">
+              <span *ngIf="password.errors?.['required']" class="text-red-500 text-xs">
+                Password is required
+              </span>
+              <span *ngIf="password.errors?.['minlength']" class="text-red-500 text-xs">
+                Minimum 8 characters
+              </span>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-control">
+            <input
+              type="password"
+              formControlName="confirmPassword"
+              placeholder="Confirm Password"
+              class="input input-bordered w-full rounded-none border-0 border-b-2 border-gray-300 bg-transparent px-0 focus:border-red-500 focus:outline-none focus:border-b-2 transition-colors duration-200"
+              [class.border-red-500]="confirmPassword.invalid && confirmPassword.touched"
+            />
+            <div *ngIf="confirmPassword.touched" class="mt-1">
+              <span *ngIf="confirmPassword.errors?.['required']" class="text-red-500 text-xs">
+                Please confirm your password
+              </span>
+              <!-- ─── mustMatch error ─── -->
+              <span *ngIf="confirmPassword.errors?.['mustMatch']" class="text-red-500 text-xs">
+                Passwords do not match
+              </span>
+            </div>
+          </div>
+
+          <!-- ─── Success Message ─── -->
+          <div *ngIf="successMessage" class="alert alert-success py-2 px-4 rounded-lg">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+            <span class="text-sm">{{ successMessage }}</span>
+          </div>
+
+          <!-- ─── Error Message ─── -->
+          <div *ngIf="errorMessage" class="alert alert-error py-2 px-4 rounded-lg">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 shrink-0"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54
+                       0 2.502-1.667 1.732-3L13.732 4c-.77-1.333
+                       -2.694-1.333-3.464 0L3.34 16c-.77 1.333.192
+                       3 1.732 3z"
+              />
+            </svg>
+            <span class="text-sm">{{ errorMessage }}</span>
+          </div>
+
+          <!-- ─── Submit Button ─── -->
+          <button
+            type="submit"
+            [disabled]="registerForm.invalid || isLoading"
+            class="btn bg-red-500 hover:bg-red-600 text-white border-none w-full rounded-md mt-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+          >
+            <span *ngIf="isLoading" class="loading loading-spinner loading-sm mr-2"> </span>
+            {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+          </button>
+
+          <!-- ─── Login Link ─── -->
+          <p class="text-center text-gray-500 text-sm pt-2">
+            Already have an account?
+            <a
+              routerLink="/login"
+              class="text-red-500 hover:text-red-600 font-medium ml-1 transition-colors"
+            >
+              Log in
+            </a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer class="bg-black text-white py-12 px-6 mt-auto">
+    <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-bold text-lg mb-4">ShopZone</h3>
+        <p class="text-gray-400 text-sm mb-4">Subscribe</p>
+        <p class="text-gray-400 text-xs mb-3">Get 10% off your first order</p>
+        <div class="flex border border-gray-600 rounded">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="bg-transparent text-white text-xs px-3 py-2 flex-1 outline-none placeholder-gray-500"
+          />
+          <button class="px-3 py-2 text-white hover:text-red-400">➤</button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-4">Support</h3>
+        <p class="text-gray-400 text-xs leading-relaxed">123 ShopZone St, Cairo, Egypt</p>
+        <p class="text-gray-400 text-xs mt-2">shopzone&#64;gmail.com</p>
+        <p class="text-gray-400 text-xs mt-2">+20-100-000-0000</p>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-4">Account</h3>
+        <ul class="space-y-2 text-gray-400 text-xs">
+          <li>
+            <a routerLink="/profile" class="hover:text-white transition-colors"> My Account </a>
+          </li>
+          <li>
+            <a routerLink="/login" class="hover:text-white transition-colors"> Login / Register </a>
+          </li>
+          <li>
+            <a routerLink="/cart" class="hover:text-white transition-colors">Cart</a>
+          </li>
+          <li>
+            <a routerLink="/orders" class="hover:text-white transition-colors">Orders</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-4">Quick Link</h3>
+        <ul class="space-y-2 text-gray-400 text-xs">
+          <li>
+            <a href="#" class="hover:text-white transition-colors"> Privacy Policy </a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-white transition-colors"> Terms Of Use </a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-white transition-colors">FAQ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 mt-10 pt-6 text-center">
+      <p class="text-gray-500 text-xs">© Copyright ShopZone 2024. All rights reserved</p>
+    </div>
+  </footer>
+</div>
